@@ -129,13 +129,18 @@ const ChatInterface: React.FC = () => {
     wsRef.current = new WebSocket(`ws://localhost:8000/ws/${clientId.current}`);
 
     wsRef.current.onopen = async () => {
+      console.log("wsRef connection established");
       if (wsRef.current) {
-        wsRef.current.send(
-          JSON.stringify({
-            type: "config",
-            config: config,
-          })
-        );
+        try {
+          wsRef.current.send(
+            JSON.stringify({
+              type: "config",
+              config: config,
+            })
+          );
+        } catch (e) {
+          console.log(e);
+        }
 
         if (mode === "audio" || mode === "video") {
           await startAudioStream();
@@ -409,7 +414,7 @@ const ChatInterface: React.FC = () => {
           </CardContent>
         </Card> */}
         <h1 className="text-center text-4xl p-10 text-slate-400">
-          Calmora: Your AI Therapist
+          Your AI Friend
         </h1>
         <Card>
           <CardContent className="p-6">
@@ -490,7 +495,7 @@ const ChatInterface: React.FC = () => {
                 <MeditationAudioPlayer />
               </TabsContent>
               <TabsContent value="sentiment" className="h-full">
-                <AudioRecorder/>
+                <AudioRecorder />
               </TabsContent>
             </Tabs>
           </CardContent>

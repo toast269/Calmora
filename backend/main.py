@@ -33,7 +33,7 @@ app.add_middleware(
 
 class GeminiConnection:
     def __init__(self):
-        self.api_key = os.environ.get("GEMINI_API_KEY")
+        self.api_key = "AIzaSyAzRbNVHX0zPbjQUPvMACqfAoULglvIv30"
         self.model = "gemini-2.0-flash-exp"
         self.uri = (
             "wss://generativelanguage.googleapis.com/ws/"

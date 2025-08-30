@@ -5,13 +5,15 @@ FROM python:3.13-slim
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
-# Install system-level dependencies for PyAudio
+# Install Rust and Cargo (required for some Python packages)
 RUN apt-get update && apt-get install -y \
     build-essential \
     portaudio19-dev \
     python3-dev \
     ffmpeg \
+    cargo \
     && apt-get clean
+
 
 # Set the working directory
 WORKDIR /app
